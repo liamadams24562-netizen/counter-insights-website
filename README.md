@@ -1,54 +1,24 @@
 # Counter Insights website
 
-A simple website for Counter Insights, Liam Adams’s data consulting business. The pages are ordinary HTML and CSS. There is nothing to install and no build step.
+A simple website for Counter Insights, Liam Adams’s data consulting business. The pages are ordinary HTML and CSS. A small Cloudflare Worker serves those files, checks Cloudflare Access on every request, and stores contact-form messages in D1.
 
-## Put the site on Netlify
+The site stays private until Liam says it can go public.
 
-You will need a free [Netlify](https://www.netlify.com) account and this project on GitHub (it already is, if you are reading this there).
+## Hosting
 
-1. Go to [netlify.com](https://www.netlify.com) and sign in with GitHub. Approve access if GitHub asks.
-2. Choose **Add new site**, then **Import an existing project**.
-3. Choose GitHub, then this repository (`counter-insights-website`).
-4. Check the build settings before you deploy:
-   - **Build command:** leave this empty. Do not type `npm` or anything else.
-   - **Publish directory:** `.` (a single dot). That means “the root of the repository”.
-   - These settings are also in `netlify.toml`, so Netlify should fill them in for you. If the boxes are blank or wrong, set them as above.
-5. Deploy the site. Netlify will give you an address ending in `.netlify.app`. Open it and click through the pages.
+Deploy steps, D1 setup and Cloudflare Access setup are in [DEPLOY_CLOUDFLARE.md](DEPLOY_CLOUDFLARE.md). Do not deploy or make the site public until Liam says go.
 
-The contact form only works on the live Netlify site. Opening the files on your computer will not send a message.
+The contact form posts to the Worker at `/contact`. Messages are stored in D1. The Worker does not send email.
 
-## Turn on email when someone uses the form
+## Canonical address
 
-1. In Netlify, open your site.
-2. Go to **Forms** (it may sit under **Site configuration** or project configuration, depending on the menu).
-3. After the first deploy you should see a form named **contact**. If you do not, deploy again and check that `contact.html` is in the root of the repository.
-4. Add a **form notification** by email to **liamadams24562@gmail.com**.
-5. Netlify sends a confirmation email to that address. Open it and confirm, or the notifications will not arrive.
-6. On the live site, send yourself a test message. You should land on the thank-you page, and the message should appear under Forms (and in your inbox once the notification is confirmed).
+Canonical links, Open Graph tags, `sitemap.xml` and related absolute URLs use one base address:
 
-The form already includes a hidden honeypot field to catch simple spam.
+`https://counterinsights.co.uk`
 
-## When you have your web address
+That default lives in the HTML files and in `SITE_BASE_URL` in `wrangler.jsonc`. If the live address is different, change `SITE_BASE_URL`. The Worker rewrites the default address in HTML, `robots.txt` and `sitemap.xml` to match.
 
-The site currently uses this address in a few places:
-
-`https://counter-insights-website.netlify.app`
-
-Netlify may give you a slightly different one. When you know the real address — the `.netlify.app` one, or a domain you connect later — search the project for `counter-insights-website.netlify.app` and replace it everywhere. It appears in:
-
-- `sitemap.xml`
-- `robots.txt`
-- the `canonical` and Open Graph tags in each HTML page
-
-Then commit and push. Netlify will redeploy.
-
-## Connect a domain later
-
-When you buy a domain:
-
-1. In Netlify, open **Domain management** and choose **Add a domain**.
-2. Follow Netlify’s steps to point the domain’s DNS at Netlify. Netlify will also offer a free HTTPS certificate.
-3. Replace `https://counter-insights-website.netlify.app` in the files listed above with your real address, including `https://`.
+While the site is private, `robots.txt` disallows all crawling.
 
 ## Changing the words
 

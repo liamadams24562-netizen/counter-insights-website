@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local wrangler dev. Do not commit .dev.vars.
+# For a local JWT test you can point TEAM_DOMAIN at a mock certs server.
+SITE_BASE_URL=https://counterinsights.co.uk
+WORKERS_DEV_URL=https://counter-insights-website.liam-adams-2027.workers.dev
+ALLOWED_EMAILS=liam@counterinsights.co.uk,liamadams24562@gmail.com
+TEAM_DOMAIN=https://little-bush-6593.cloudflareaccess.com
+POLICY_AUD=b49fa4b971b64a52e8623e443922c6aea8fc520c13ac1a62c90f0dfe33a19284
