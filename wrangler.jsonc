@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "counter-insights-website",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "preview_urls": true,
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page",
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "counter-insights-contact",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_BASE_URL": "https://counterinsights.co.uk",
+    "WORKERS_DEV_URL": "https://counter-insights-website.liam-adams-2027.workers.dev",
+    "ALLOWED_EMAILS": "liam@counterinsights.co.uk,liamadams24562@gmail.com",
+    "TEAM_DOMAIN": "https://little-bush-6593.cloudflareaccess.com",
+    "POLICY_AUD": "b49fa4b971b64a52e8623e443922c6aea8fc520c13ac1a62c90f0dfe33a19284"
+  }
+}
